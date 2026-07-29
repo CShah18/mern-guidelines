@@ -11,3 +11,4 @@
 | [Data Fetching](./data-fetching.md) | `fetch` API, Server Actions, suspense |
 | [Caching & Revalidation](./caching-revalidation.md) | Request memoization, full route cache, ISR |
 | [API Routes (Route Handlers)](./api-routes.md) | Building backend endpoints in Next.js |
+| [Project Structure & Linting](./project-structure-linting.md) | Code organization and ESLint/Prettier configuration |

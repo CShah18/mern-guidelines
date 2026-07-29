@@ -114,3 +114,16 @@ Always structure your tests using the AAA pattern for readability:
 
 ## References
 - [Vitest Documentation](https://vitest.dev/)
+
+
+## Commands & Suggestions
+
+### Installation (Vitest for Node & React)
+```bash
+npm install -D vitest c8
+```
+
+### Practical Suggestions
+- **Mocking External Dependencies:** Don't let your unit tests hit real databases or external APIs. Use `vi.mock()` (or `jest.mock()`) to stub out database layers when testing complex business logic in your service files.
+- **Coverage isn't everything:** Reaching 100% test coverage is often a waste of time. Focus on testing complex business logic (e.g., calculating cart totals) rather than trivial getter/setter functions. Aim for 80% coverage on critical paths.
+

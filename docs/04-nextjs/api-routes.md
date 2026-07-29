@@ -161,3 +161,11 @@ export async function GET(request: NextRequest) {
 
 ## References
 - [Next.js Route Handlers](https://nextjs.org/docs/app/building-your-application/routing/route-handlers)
+
+
+## Commands & Suggestions
+
+### Practical Suggestions
+- **Use Route Handlers for Webhooks:** Route Handlers (`app/api/route.ts`) are perfect for listening to external webhooks (like Stripe or Clerk). Remember to verify the webhook signatures!
+- **Edge Runtime:** If your API route only does lightweight work (like proxying a request or returning a quick JSON calculation), export `const runtime = 'edge'`. This deploys the function globally to edge networks, making it insanely fast, but you won't have access to all Node.js APIs.
+

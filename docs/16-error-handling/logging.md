@@ -114,3 +114,16 @@ app.get('/api/data', (req, res) => {
 ## References
 - [Pino - Super fast Node.js logger](https://getpino.io/)
 - [The 12 Factor App: Logs](https://12factor.net/logs)
+
+
+## Commands & Suggestions
+
+### Installation
+```bash
+npm install pino pino-pretty
+```
+
+### Practical Suggestions
+- **Never use console.log in Production:** `console.log` blocks the main thread and provides no structure. Use Pino to output structured JSON logs.
+- **Pretty Print in Dev:** Reading JSON logs in your local terminal is a nightmare. Pipe your dev script through `pino-pretty` to get formatted, colorized output: `"dev": "nodemon src/server.ts | pino-pretty"`.
+

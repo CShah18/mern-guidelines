@@ -137,3 +137,16 @@ router.get('/', validate(paginationSchema), userController.getUsers);
 
 ## References
 - [Zod Documentation](https://zod.dev/)
+
+
+## Commands & Suggestions
+
+### Installation
+```bash
+npm install zod
+```
+
+### Practical Suggestions
+- **Validate at the Edge:** Never let invalid data reach your business logic. Run Zod validation as a middleware *before* the request even hits your controller.
+- **Strip Unknown Fields:** By default, Zod passes through extra keys it doesn't recognize. Configure your schema to `.strict()` or ensure you only use the `parsedData` returned by Zod to prevent NoSQL injection where attackers send hidden \$gt or \$ne operators.
+

@@ -141,3 +141,18 @@ const [user, profile] = await prisma.$transaction([
 
 ## References
 - [Prisma Documentation](https://www.prisma.io/docs/)
+
+
+## Commands & Suggestions
+
+### Installation
+```bash
+npm install prisma --save-dev
+npm install @prisma/client
+npx prisma init
+```
+
+### Practical Suggestions
+- **Singleton Client:** In Next.js (especially in development), hot-reloading can cause your app to create hundreds of Prisma connections, exhausting your database limit. Always instantiate Prisma in a singleton pattern attached to `globalThis`.
+- **Use `prisma db push` for Prototyping:** While building a new feature, use `npx prisma db push` instead of `prisma migrate dev` to quickly iterate on the schema without cluttering your migrations folder.
+

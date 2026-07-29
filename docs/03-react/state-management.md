@@ -138,3 +138,23 @@ function CreateUser() {
 
 - [Zustand](https://github.com/pmndrs/zustand)
 - [TanStack Query](https://tanstack.com/query)
+
+
+## Commands & Suggestions
+
+### Installation
+For Server State (Caching API calls):
+```bash
+npm install @tanstack/react-query
+npm install -D @tanstack/eslint-plugin-query
+```
+
+For Client State (Global UI state):
+```bash
+npm install zustand
+```
+
+### Practical Suggestions
+- **Don't put everything in Zustand/Redux:** If a state only belongs to a specific form or component, keep it local with `useState`. Only lift state to Zustand if it needs to be accessed by completely unrelated components (e.g., a shopping cart or user auth status).
+- **React Query DevTools:** Always install and enable `@tanstack/react-query-devtools` during development. It lets you visually inspect what data is currently cached and forcefully invalidate queries to test your UI.
+

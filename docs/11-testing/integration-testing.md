@@ -90,3 +90,16 @@ vi.mock('../../src/services/email.service', () => ({
 
 ## References
 - [Supertest](https://github.com/ladjs/supertest)
+
+
+## Commands & Suggestions
+
+### Installation
+```bash
+npm install -D supertest @types/supertest
+```
+
+### Practical Suggestions
+- **Test Database:** Always run integration tests against a real, isolated test database. Never mock the database here. Tools like **Testcontainers** (which spin up a temporary Docker database specifically for the test run) are excellent for this.
+- **Setup & Teardown:** Use `beforeAll()` to run migrations and start the server, and `afterAll()` to truncate tables and close database connections to prevent memory leaks in your test runner.
+

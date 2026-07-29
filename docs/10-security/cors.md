@@ -72,3 +72,17 @@ This is why you often see two network requests in your browser dev tools for a s
 
 ## References
 - [MDN Web Docs: CORS](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS)
+
+
+## Commands & Suggestions
+
+### Installation
+```bash
+npm install cors
+npm install -D @types/cors
+```
+
+### Practical Suggestions
+- **Never use `origin: '*'` in production:** This defeats the entire purpose of CORS. Always specify exact origins (e.g., `origin: 'https://mywebsite.com'`).
+- **Dynamic Origins:** If you need multiple allowed origins (e.g., a staging site and a production site), pass a function to the `origin` configuration to dynamically check against a whitelist of domains.
+

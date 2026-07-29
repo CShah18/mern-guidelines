@@ -81,3 +81,16 @@ A "flaky" test passes sometimes and fails other times without code changes. This
 
 ## References
 - [Playwright Documentation](https://playwright.dev/)
+
+
+## Commands & Suggestions
+
+### Installation
+```bash
+npm init playwright@latest
+```
+
+### Practical Suggestions
+- **Target Critical User Journeys (CUJs):** E2E tests are slow and brittle. Do not write E2E tests for every button state. Write them for the critical paths: "Can a user log in, add an item to the cart, and checkout successfully?"
+- **Test IDs:** Don't select elements using fragile CSS classes (like `.bg-blue-500`). Add `data-testid="submit-btn"` to your React components, and use `page.getByTestId('submit-btn')` in Playwright.
+

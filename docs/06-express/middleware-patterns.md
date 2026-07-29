@@ -139,3 +139,17 @@ If the current middleware function does not end the request-response cycle, it *
 
 ## References
 - [Express Middleware Documentation](https://expressjs.com/en/guide/using-middleware.html)
+
+
+## Commands & Suggestions
+
+### Installation
+```bash
+npm install helmet cors compression morgan
+npm install -D @types/cors @types/compression @types/morgan
+```
+
+### Practical Suggestions
+- **Order Matters:** Middleware executes in the exact order you `app.use()` it. Always put security (Helmet) and parsing (express.json) at the very top. Put 404 handlers and the Global Error Handler at the absolute bottom.
+- **Don't Forget `next()`:** If a middleware doesn't send a response (`res.send`), it MUST call `next()`. If you forget, the request will hang forever until the client times out.
+

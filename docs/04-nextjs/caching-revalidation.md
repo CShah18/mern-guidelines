@@ -133,3 +133,17 @@ Use `router.refresh()` to manually invalidate the client cache and fetch fresh d
 
 ## References
 - [Next.js Caching Documentation](https://nextjs.org/docs/app/building-your-application/caching)
+
+
+## Commands & Suggestions
+
+### Practical Suggestions
+- **On-Demand Revalidation is Better:** Time-based revalidation (`revalidate: 3600`) is easy, but users might see stale data for an hour. Instead, use On-Demand Revalidation (`revalidateTag` or `revalidatePath`). When your database is updated (e.g., via a Server Action or webhook), call `revalidatePath('/products')` to instantly flush the cache for that specific page.
+- **Use the Next.js Cache Inspector:** Enable logging for the fetch cache in your `next.config.js` to debug exactly what is hitting the cache and what is hitting your database in development.
+```javascript
+// next.config.js
+module.exports = {
+  logging: { fetches: { fullUrl: true } }
+}
+```
+

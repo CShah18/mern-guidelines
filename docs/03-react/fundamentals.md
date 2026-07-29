@@ -170,3 +170,21 @@ function UserProfile({ userId }: { userId: string }) {
 
 - [React Documentation](https://react.dev/)
 - [React Learn](https://react.dev/learn)
+
+
+## Commands & Suggestions
+
+### Installation
+To bootstrap a modern React SPA quickly without Next.js, always use Vite:
+```bash
+# Create a new React + TypeScript project
+npm create vite@latest my-react-app -- --template react-ts
+cd my-react-app
+npm install
+npm run dev
+```
+
+### Practical Suggestions
+- **Use TypeScript:** Never start a new React project in standard JavaScript. The TS template catches 80% of bugs before you even save the file.
+- **Strict Mode:** Keep `<React.StrictMode>` enabled in `main.tsx`. If your component breaks or renders twice in dev, it means you have an impure function or a bad `useEffect`.
+

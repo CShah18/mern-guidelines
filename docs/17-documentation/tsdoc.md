@@ -112,3 +112,13 @@ export function fetchUserLegacy(id: string) {
 
 ## References
 - [TSDoc Specification](https://tsdoc.org/)
+
+
+## Commands & Suggestions
+
+### Practical Suggestions
+- **Focus on the "Why", Not the "What":** Don't write comments that simply repeat the code.
+  - ❌ `// Gets the user by ID`
+  - ✅ `/** Retrieves user and populates their active subscriptions for the billing dashboard. */`
+- **Hover Support:** TSDoc comments (starting with `/**`) will automatically appear in a tooltip when another developer hovers over the function usage in VS Code. Use the `@param` and `@returns` tags to explain complex data structures.
+

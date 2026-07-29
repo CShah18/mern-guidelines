@@ -149,3 +149,18 @@ export default function NewPostPage() {
 ## References
 - [Next.js Data Fetching](https://nextjs.org/docs/app/building-your-application/data-fetching)
 - [Server Actions](https://nextjs.org/docs/app/building-your-application/data-fetching/server-actions-and-mutations)
+
+
+## Commands & Suggestions
+
+### Practical Suggestions
+- **Server Actions for Mutations:** Always use Server Actions for forms (creating, updating, deleting data). They work even before client JavaScript has loaded and integrate perfectly with `revalidatePath`.
+- **Avoid Waterfall Fetching:** If a page needs a User and their Posts, don't await them sequentially. Use `Promise.all` to fetch them in parallel and reduce loading time by half.
+```typescript
+// Good Parallel Fetching
+const [user, posts] = await Promise.all([
+  fetchUser(userId),
+  fetchPosts(userId)
+]);
+```
+

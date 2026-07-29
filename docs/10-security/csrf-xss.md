@@ -89,3 +89,16 @@ If you cannot rely on `SameSite`, the server must generate a unique, cryptograph
 ## References
 - [OWASP XSS Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html)
 - [OWASP CSRF Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html)
+
+
+## Commands & Suggestions
+
+### Installation
+```bash
+npm install helmet xss-clean
+```
+
+### Practical Suggestions
+- **XSS Prevention:** React automatically escapes HTML strings, mitigating most XSS attacks. However, NEVER use `dangerouslySetInnerHTML` unless the content has been rigorously sanitized using a library like `DOMPurify`.
+- **CSRF Prevention:** If using JWTs stored in `HttpOnly` cookies, you must implement CSRF protection. A common pattern is setting a custom header (e.g., `X-Requested-With: XMLHttpRequest`) on your frontend fetch client, and verifying its existence on the backend.
+

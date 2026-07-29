@@ -80,3 +80,16 @@ Do you need PM2 if you use Docker?
 
 ## References
 - [PM2 Documentation](https://pm2.keymetrics.io/docs/usage/pm2-doc-single-page/)
+
+
+## Commands & Suggestions
+
+### Installation
+```bash
+npm install -g pm2
+```
+
+### Practical Suggestions
+- **Cluster Mode for Zero-Downtime:** Run your API in cluster mode (`pm2 start ecosystem.config.js`) with `instances: "max"`. When deploying new code, use `pm2 reload all` instead of restart. PM2 will gracefully restart workers one by one, ensuring zero downtime for your users.
+- **Log Rotation:** PM2 logs can grow infinitely and crash your server by consuming all disk space. Always install the log rotation module: `pm2 install pm2-logrotate`.
+

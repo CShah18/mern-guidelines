@@ -96,3 +96,16 @@ const UserSchema = z.object({
 ## References
 - [OpenAPI Specification](https://swagger.io/specification/)
 - [zod-to-openapi](https://github.com/asteasolutions/zod-to-openapi)
+
+
+## Commands & Suggestions
+
+### Installation
+```bash
+npm install swagger-ui-express @asteasolutions/zod-to-openapi
+npm install -D @types/swagger-ui-express
+```
+
+### Practical Suggestions
+- **Single Source of Truth:** Do not write YAML/JSON Swagger docs by hand. Since you are already using Zod to validate incoming requests, use `zod-to-openapi` to automatically generate the Swagger specification from your validation schemas. This ensures your documentation never drifts from reality.
+

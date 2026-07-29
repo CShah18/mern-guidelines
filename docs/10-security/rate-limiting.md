@@ -92,3 +92,16 @@ Services like **Cloudflare** (WAF) or your **Nginx reverse proxy** should handle
 
 ## References
 - [express-rate-limit documentation](https://www.npmjs.com/package/express-rate-limit)
+
+
+## Commands & Suggestions
+
+### Installation
+```bash
+npm install express-rate-limit
+```
+
+### Practical Suggestions
+- **Proxy Trust:** If your Node.js app is running behind a reverse proxy like Nginx or a load balancer (like AWS ELB), `req.ip` will be incorrect (it will show the load balancer's IP). You MUST enable `app.set('trust proxy', 1)` in Express so the rate limiter uses the correct `X-Forwarded-For` IP address.
+- **Redis Store:** For distributed systems running multiple Node instances, the default memory store for `express-rate-limit` won't work correctly. You must configure it to use a `RedisStore` so all instances share the same hit counters.
+

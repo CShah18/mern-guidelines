@@ -153,3 +153,16 @@ function UserProfile() {
 
 ## References
 - [React Router Documentation](https://reactrouter.com/en/main)
+
+
+## Commands & Suggestions
+
+### Installation
+```bash
+npm install react-router-dom localforage match-sorter sort-by
+```
+
+### Practical Suggestions
+- **Use the Data Router:** Always use `createBrowserRouter` instead of the older `<BrowserRouter>`. It enables powerful features like loaders, actions, and early data fetching before rendering.
+- **Code Splitting:** For large apps, use `React.lazy()` and `Suspense` in your route definitions to split your bundle, preventing users from downloading the whole app on the first visit.
+

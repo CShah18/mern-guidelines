@@ -108,3 +108,16 @@ If you rename a column, your currently running application (the old version) wil
 ## References
 - [Prisma Migrate Concept](https://www.prisma.io/docs/concepts/components/prisma-migrate)
 - [migrate-mongo](https://github.com/seppevs/migrate-mongo)
+
+
+## Commands & Suggestions
+
+### Practical Suggestions
+- **Never modify past migrations:** Once a migration has been committed and run in production, treat that SQL file as immutable. If you made a mistake, create a *new* migration to fix it.
+- **Zero-Downtime:** When renaming a column in production, you cannot simply rename it, or the old code running during deployment will crash. 
+  1. Create the new column.
+  2. Write to both columns.
+  3. Deploy.
+  4. Migrate old data to the new column.
+  5. Delete the old column.
+

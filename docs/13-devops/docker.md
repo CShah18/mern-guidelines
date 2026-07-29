@@ -125,3 +125,12 @@ dist
 ## References
 - [Dockerizing a Node.js web app (Official Guide)](https://nodejs.org/en/docs/guides/nodejs-docker-webapp/)
 - [Node.js Docker Best Practices](https://github.com/nodejs/docker-node/blob/main/docs/BestPractices.md)
+
+
+## Commands & Suggestions
+
+### Practical Suggestions
+- **Multi-Stage Builds:** Always use multi-stage builds for Node.js. Build the TypeScript files in stage 1, then copy ONLY the compiled `.js` files and production `node_modules` to stage 2. This shrinks image sizes from 1GB+ down to ~150MB.
+- **Use `.dockerignore`:** Just like `.gitignore`, ensure `node_modules`, `dist`, and `.env` are excluded from being copied into the container context during `docker build`.
+- **Run as Non-Root:** Add `USER node` to the end of your Dockerfile to prevent the Node.js process from running with root privileges, reducing the blast radius of a potential RCE vulnerability.
+

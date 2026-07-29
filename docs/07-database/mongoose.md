@@ -146,3 +146,17 @@ userSchema.set('toObject', { virtuals: true });
 
 ## References
 - [Mongoose Documentation](https://mongoosejs.com/docs/guide.html)
+
+
+## Commands & Suggestions
+
+### Installation
+```bash
+npm install mongoose
+npm install -D @types/mongoose
+```
+
+### Practical Suggestions
+- **Lean Queries:** If you are only reading data to send to the client (and don't need to call `.save()`), always append `.lean()` to your Mongoose queries. It returns plain JS objects instead of heavy Mongoose documents, speeding up execution by up to 3x.
+- **Select Specific Fields:** Don't pull massive documents if you only need a few fields. Use `.select('title createdAt')` to save memory and database bandwidth.
+

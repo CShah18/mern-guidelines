@@ -146,3 +146,16 @@ export class UserController {
 
 ## References
 - [Express Error Handling](https://expressjs.com/en/guide/error-handling.html)
+
+
+## Commands & Suggestions
+
+### Installation
+```bash
+npm install express-async-errors
+```
+
+### Practical Suggestions
+- **No More Try/Catch Hell:** Instead of wrapping every controller in `try/catch`, install `express-async-errors` and import it at the top of your `server.ts`. It automatically passes any unhandled Promise rejections straight to your global error middleware.
+- **Fail Fast for Programmer Errors:** If you detect a memory leak or a missing `DATABASE_URL` env variable at startup, don't try to gracefully handle it. Use `process.exit(1)` and let PM2 or Docker restart the container.
+

@@ -123,3 +123,17 @@ export { handler as GET, handler as POST }
 - [OAuth 2.0 Simplified](https://aaronparecki.com/oauth-2-simplified/)
 - [Passport.js Documentation](https://www.passportjs.org/)
 - [NextAuth.js Documentation](https://next-auth.js.org/)
+
+
+## Commands & Suggestions
+
+### Installation (Passport.js Google OAuth)
+```bash
+npm install passport passport-google-oauth20 express-session
+npm install -D @types/passport @types/passport-google-oauth20
+```
+
+### Practical Suggestions
+- **Next-Auth / Auth.js:** If you are using Next.js, do not manually implement Passport.js. Use `next-auth` (`npm install next-auth`). It handles OAuth flows, callbacks, and session management automatically.
+- **State Parameter:** Always use the `state` parameter during OAuth flows to prevent CSRF attacks. Most modern libraries (like next-auth) handle this under the hood, but verify it if rolling your own.
+

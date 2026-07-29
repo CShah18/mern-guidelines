@@ -119,3 +119,17 @@ it('displays user data from API', async () => {
 ## References
 - [React Testing Library](https://testing-library.com/docs/react-testing-library/intro/)
 - [Common mistakes with RTL](https://kentcdodds.com/blog/common-mistakes-with-react-testing-library)
+
+
+## Commands & Suggestions
+
+### Installation
+For modern React testing, we use Vitest and React Testing Library:
+```bash
+npm install -D vitest @testing-library/react @testing-library/jest-dom @testing-library/user-event jsdom
+```
+
+### Practical Suggestions
+- **Test User Behavior, Not Implementation:** Avoid querying by `className` or checking state directly. Use `screen.getByRole('button', { name: /submit/i })` and simulate real clicks with `userEvent.click()`.
+- **Mocking APIs:** Use **MSW (Mock Service Worker)** (`npm install -D msw`) to intercept network requests during tests. This allows you to test your components as if they were talking to a real API, without actually hitting your backend.
+

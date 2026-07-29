@@ -123,3 +123,17 @@ If a user is banned, you delete their Refresh Token from the database. In maximu
 ## References
 - [Stop using JWT for sessions](http://cryto.net/~joepie91/blog/2016/06/13/stop-using-jwt-for-sessions/)
 - [JWT.io](https://jwt.io/)
+
+
+## Commands & Suggestions
+
+### Installation (JWT)
+```bash
+npm install jsonwebtoken bcrypt
+npm install -D @types/jsonwebtoken @types/bcrypt
+```
+
+### Practical Suggestions
+- **Store JWTs Securely:** Never store a JWT in `localStorage`! It is vulnerable to XSS attacks. Store the JWT in an `HttpOnly`, `Secure`, `SameSite=Strict` cookie.
+- **Short Expiry:** Set access tokens to expire quickly (e.g., 15 minutes) and implement a Refresh Token mechanism. This limits the damage if an access token is intercepted.
+

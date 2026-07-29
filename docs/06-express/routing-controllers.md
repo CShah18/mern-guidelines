@@ -160,3 +160,14 @@ export default app;
 ## References
 - [Express Routing](https://expressjs.com/en/guide/routing.html)
 - [Node.js Best Practices: Structure by Components](https://github.com/goldbergyoni/nodebestpractices#1-project-structure-practices)
+
+
+## Commands & Suggestions
+
+### Practical Suggestions
+- **Keep Controllers Thin:** A controller should only do three things: 
+  1. Extract data from `req` (params, body, query).
+  2. Call a Service function (passing the extracted data, NOT the `req` object).
+  3. Send the HTTP response (`res.status(200).json(...)`).
+- **Use Router Instances:** Never attach all routes directly to the main `app` object. Use `const router = express.Router()` in feature folders, and then mount them in `app.ts` with `app.use('/api/v1/users', userRoutes)`.
+

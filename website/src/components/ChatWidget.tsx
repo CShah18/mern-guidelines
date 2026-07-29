@@ -52,12 +52,12 @@ export function ChatWidget({ documentContent }: { documentContent?: string }) {
             ) : (
               messages.map((m: any) => (
                 <div key={m.id} className={`flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}>
-                  <div className={`max-w-[85%] rounded-2xl px-4 py-2 ${
+                  <div className={`max-w-[85%] overflow-hidden break-words rounded-2xl px-4 py-2 ${
                     m.role === 'user' 
                       ? 'bg-primary text-primary-foreground rounded-br-none' 
                       : 'bg-muted rounded-bl-none text-sm'
                   }`}>
-                    <div className="prose-sm dark:prose-invert prose-p:leading-relaxed prose-pre:p-2 prose-pre:bg-background">
+                    <div className="prose-sm dark:prose-invert prose-p:leading-relaxed prose-pre:p-2 prose-pre:bg-background prose-pre:overflow-x-auto w-full max-w-full">
                       <ReactMarkdown
                         components={{
                           code({node, inline, className, children, ...props}: any) {

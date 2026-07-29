@@ -13,3 +13,4 @@
 | [Performance Optimization](./performance-optimization.md) | memo, useMemo, useCallback, profiling |
 | [Routing](./routing.md) | React Router, protected routes, layouts |
 | [Testing React](./testing-react.md) | React Testing Library, component testing |
+| [SEO Best Practices](./seo-best-practices.md) | Optimizing SPAs for search engines |

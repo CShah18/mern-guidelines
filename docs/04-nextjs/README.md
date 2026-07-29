@@ -10,5 +10,6 @@
 | [React Server Components](./server-components.md) | RSCs vs Client Components, boundaries, rules |
 | [Data Fetching](./data-fetching.md) | `fetch` API, Server Actions, suspense |
 | [Caching & Revalidation](./caching-revalidation.md) | Request memoization, full route cache, ISR |
-| [API Routes (Route Handlers)](./api-routes.md) | Building backend endpoints in Next.js |
-| [Project Structure & Linting](./project-structure-linting.md) | Code organization and ESLint/Prettier configuration |
+| [API Routes](./api-routes.md) | Route handlers and backend logic |
+| [Project Structure & Linting](./project-structure-linting.md) | File organization, ESLint, Prettier |
+| [SEO Optimization](./seo-best-practices.md) | Built-in metadata, Next/Image, and Sitemaps |
